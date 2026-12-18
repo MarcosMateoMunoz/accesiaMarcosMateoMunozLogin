@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{msg.title} + ' - ' + ${usuario.correo})}"></head>
+
+<body class="d-flex flex-column h-100">
+
+<header th:replace="fragments/header :: header"></header>
+
+<main class="form-page">
+    <div class="form-card">
+
+        <h1>
+            <span th:text="#{msg.usuario-detail.title}"></span>:
+            <span th:text="${usuario.correo}"></span>
+        </h1>
+
+        <div class="mt-3">
+            <h2 class="h5" th:text="#{msg.usuario-detail.section.usuarioData}"></h2>
+            <dl class="row">
+                <dt class="col-sm-3" th:text="#{msg.usuario-detail.field.id}"></dt>
+                <dd class="col-sm-9" th:text="${usuario.id}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.usuario-detail.field.correo}"></dt>
+                <dd class="col-sm-9" th:text="${usuario.correo}"></dd>
+            </dl>
+        </div>
+
+        <div class="mt-4">
+            <h2 class="h5" th:text="#{msg.usuario-detail.section.securityData}"></h2>
+            <dl class="row">
+                <dt class="col-sm-3" th:text="#{msg.usuario-detail.field.activo}"></dt>
+                <dd class="col-sm-9" th:text="${usuario.activo}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.usuario-detail.field.cuentaNoBloqueada}"></dt>
+                <dd class="col-sm-9" th:text="${usuario.cuentaNoBloqueada}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.usuario-detail.field.ultimoCambioContrasena}"></dt>
+                <dd class="col-sm-9" th:text="${usuario.ultimoCambioContrasena}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.usuario-detail.field.fechaCaducidadContrasena}"></dt>
+                <dd class="col-sm-9" th:text="${usuario.fechaCaducidadContrasena}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.usuario-detail.field.intentosFallidos}"></dt>
+                <dd class="col-sm-9" th:text="${usuario.intentosFallidos}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.usuario-detail.field.correoVerificado}"></dt>
+                <dd class="col-sm-9" th:text="${usuario.correoVerificado}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.usuario-detail.field.debeCambiarContrasena}"></dt>
+                <dd class="col-sm-9" th:text="${usuario.debeCambiarContrasena}"></dd>
+            </dl>
+
+            <dt class="col-sm-3" th:text="#{msg.usuario-detail.field.roles}"></dt>
+            <dd class="col-sm-9">
+
+                <ul class="mb-0"
+                    th:if="${usuario.roles != null and !#lists.isEmpty(usuario.roles)}">
+                    <li th:each="rolName : ${usuario.roles}"
+                        th:text="${rolName}">
+                    </li>
+                </ul>
+
+                <span class="text-muted"
+                      th:if="${usuario.roles == null or #lists.isEmpty(usuario.roles)}"
+                      th:text="#{msg.usuario-detail.field.roles.empty}">
+                    </span>
+            </dd>
+        </div>
+
+        <div class="mt-4">
+            <h2 class="h5" th:text="#{msg.usuario-detail.section.perfilData}">Perfil del usuario</h2>
+
+            <div th:if="${usuario.nombre == null and usuario.apellidos == null and usuario.telefono == null and
+                 usuario.imagenPerfil == null and usuario.biografia == null and usuario.idioma == null}" class="alert alert-info"
+                 th:text="#{msg.usuario-detail.perfil.empty}">
+                Este usuario no tiene perfil asociado.
+            </div>
+
+            <div th:if="${usuario.nombre != null or usuario.apellidos != null or usuario.telefono != null or
+                 usuario.imagenPerfil != null or usuario.biografia != null or usuario.idioma != null}">
+                <dl class="row">
+
+                    <dt class="col-sm-3" th:text="#{msg.usuario-detail.perfil.field.nombre}"></dt>
+                    <dd class="col-sm-9" th:text="${usuario.nombre}"></dd>
+
+                    <dt class="col-sm-3" th:text="#{msg.usuario-detail.perfil.field.apellidos}"></dt>
+                    <dd class="col-sm-9" th:text="${usuario.apellidos}"></dd>
+
+                    <dt class="col-sm-3" th:text="#{msg.usuario-detail.perfil.field.telefono}"></dt>
+                    <dd class="col-sm-9" th:text="${usuario.telefono}"></dd>
+
+                    <dt class="col-sm-3" th:text="#{msg.usuario-detail.perfil.field.idioma}"></dt>
+                    <dd class="col-sm-9" th:text="${usuario.idioma}"></dd>
+
+                    <dt class="col-sm-3" th:text="#{msg.usuario-detail.perfil.field.biografia}"></dt>
+                    <dd class="col-sm-9" th:text="${usuario.biografia}"></dd>
+
+                    <dt class="col-sm-3" th:text="#{msg.usuario-detail.perfil.field.imagenPerfil}"></dt>
+                    <dd class="col-sm-9">
+                        <div th:if="${usuario.imagenPerfil == null}">
+                            <span class="text-muted" th:text="#{msg.usuario-detail.perfil.noImage}"></span>
+                        </div>
+
+                        <div th:if="${usuario.imagenPerfil != null}">
+                            <img th:src="${usuario.imagenPerfil}" alt="Foto perfil" class="img-thumbnail rounded"
+                                 style="max-width: 150px;"/>
+                        </div>
+                    </dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <a class="btn btn-secondary"
+               th:href="@{/usuarios}"
+               th:text="#{msg.usuario-detail.action.back}">
+                Volver
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+<div th:replace="fragments/scripts :: scripts"></div>
+
+</body>
+</html>

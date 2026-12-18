@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{msg.title} + ' - ' + #{msg.establecimiento-list.title})}"></head>
+
+<body class="d-flex flex-column h-100">
+
+<header th:replace="fragments/header :: header"></header>
+
+<main class="list-page">
+    <div class="list-card">
+
+        <h1 th:text="#{msg.establecimiento-list.title}"></h1>
+
+        <a th:href="@{/establecimientos/new}"
+           class="btn btn-success"
+           th:text="#{msg.establecimiento-list.add}"></a>
+
+        <div th:if="${errorMessage}"
+             class="alert alert-danger"
+             th:text="${errorMessage}"></div>
+
+        <table class="table table-bordered table-striped mt-3">
+            <thead>
+            <tr>
+
+                <th th:with="
+                    order=${page.sort.getOrderFor('id')},
+                    dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                    nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+
+                    <a class="text-decoration-none"
+                       th:href="@{/establecimientos(page=${page.number}, size=${page.size}, sort=${'id,' + nextDir})}">
+                        <span th:text="#{msg.establecimiento-list.id}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+
+                <th th:with="
+                    order=${page.sort.getOrderFor('direccion')},
+                    dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                    nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+
+                    <a class="text-decoration-none"
+                       th:href="@{/establecimientos(page=${page.number}, size=${page.size}, sort=${'direccion,' + nextDir})}">
+                        <span th:text="#{msg.establecimiento-list.direccion}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+
+                <th th:with="
+                    order=${page.sort.getOrderFor('nombre')},
+                    dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                    nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+
+                    <a class="text-decoration-none"
+                       th:href="@{/establecimientos(page=${page.number}, size=${page.size}, sort=${'nombre,' + nextDir})}">
+                        <span th:text="#{msg.establecimiento-list.nombre}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+
+                <th th:text="#{msg.establecimiento-form.aforoMaximo}"></th>
+                <th th:text="#{msg.establecimiento-list.actions}"></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="establecimiento : ${page.content}">
+                <td th:text="${establecimiento.id}"></td>
+                <td th:text="${establecimiento.direccion}"></td>
+                <td th:text="${establecimiento.nombre}"></td>
+                <td th:text="${establecimiento.aforoMaximo}"></td>
+                <td>
+
+                    <a th:href="@{/establecimientos/detail(id=${establecimiento.id})}"
+                       class="btn btn-outline-secondary btn-sm me-1"
+                       th:text="#{msg.establecimiento-list.viewDetail}"></a>
+
+                    <a th:href="@{/establecimientos/edit(id=${establecimiento.id})}"
+                       class="btn btn-primary btn-sm"
+                       th:text="#{msg.establecimiento-list.edit}"></a>
+
+                    <form th:action="@{/establecimientos/delete}" method="post" class="d-inline">
+                        <input type="hidden" name="id" th:value="${establecimiento.id}"/>
+                        <button type="submit"
+                                class="btn btn-danger btn-sm"
+                                th:text="#{msg.establecimiento-list.delete}"
+                                th:onclick="|return confirm('#{msg.establecimiento-list.confirm}');|"></button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between align-items-center mt-3"
+             th:if="${page.totalPages > 0}">
+
+            <div>
+
+                <span th:text="#{msg.pagination.info(${page.number} + 1, ${page.totalPages}, ${page.totalElements})}"></span>
+            </div>
+
+            <nav th:aria-label="#{msg.pagination.aria.label}">
+                <ul class="pagination mb-0">
+
+                    <li class="page-item"
+                        th:classappend="${page.first} ? ' disabled'">
+                        <a class="page-link"
+                           th:href="@{/establecimientos(page=${page.number - 1}, size=${page.size}, sort=${sortParam})}"
+                           th:aria-label="#{msg.pagination.prev}">
+                            <span aria-hidden="true">&laquo;</span>
+                        </a>
+                    </li>
+
+                    <li class="page-item"
+                        th:each="i : ${#numbers.sequence(0, page.totalPages - 1)}"
+                        th:classappend="${i} == ${page.number} ? ' active'">
+                        <a class="page-link"
+                           th:text="${i + 1}"
+                           th:href="@{/establecimientos(page=${i}, size=${page.size}, sort=${sortParam})}">
+                        </a>
+                    </li>
+
+                    <li class="page-item"
+                        th:classappend="${page.last} ? ' disabled'">
+                        <a class="page-link"
+                           th:href="@{/establecimientos(page=${page.number + 1}, size=${page.size}, sort=${sortParam})}"
+                           th:aria-label="#{msg.pagination.next}">
+                            <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+        </div>
+
+        <a th:href="@{/}" class="btn btn-secondary" th:text="#{msg.usuario-form.returnback}"></a>
+
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+<div th:replace="fragments/scripts :: scripts"></div>
+
+</body>
+</html>

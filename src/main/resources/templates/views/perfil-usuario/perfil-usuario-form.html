@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{msg.title} + ' - ' + #{msg.perfilUsuario.title})}"></head>
+
+<body class="d-flex flex-column h-100">
+
+<header th:replace="fragments/header :: header"></header>
+
+<main class="form-page">
+    <div class="form-card">
+
+        <div class="text-center mb-3">
+            <img th:src="${perfilUsuarioForm.imagenPerfil} != null ?
+                         ${perfilUsuarioForm.imagenPerfil} :
+                         @{/images/avatar.svg}"
+                 alt="Avatar"
+                 class="img-thumbnail rounded-circle"
+                 style="width: 120px; height: 120px; object-fit: cover;">
+        </div>
+
+        <h1 th:text="#{msg.perfilUsuario.title}"></h1>
+        <p class="text-muted" th:text="#{msg.perfilUsuario.subtitle}"></p>
+
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <form th:action="@{/perfil/update}"
+              th:object="${perfilUsuarioForm}"
+              method="post"
+              enctype="multipart/form-data"
+              class="mt-3">
+
+            <input type="hidden" th:field="*{idUsuario}" />
+
+            <div class="mb-3">
+                <label for="correo" class="form-label" th:text="#{msg.perfilUsuario.field.correo}"></label>
+                <input type="text" id="correo" th:field="*{correo}" class="form-control" readonly />
+
+            </div>
+
+            <div class="mb-3">
+                <label for="nombre" class="form-label" th:text="#{msg.perfilUsuario.field.nombre}"></label>
+                <input type="text" id="nombre" th:field="*{nombre}" class="form-control" />
+                <div th:if="${#fields.hasErrors('nombre')}" class="text-danger" th:errors="*{nombre}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="apellidos" class="form-label" th:text="#{msg.perfilUsuario.field.apellidos}"></label>
+                <input type="text" id="apellidos" th:field="*{apellidos}" class="form-control" />
+                <div th:if="${#fields.hasErrors('apellidos')}" class="text-danger" th:errors="*{apellidos}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="telefono" class="form-label" th:text="#{msg.perfilUsuario.field.telefono}"></label>
+                <input type="text" id="telefono" th:field="*{telefono}" class="form-control" />
+                <div th:if="${#fields.hasErrors('telefono')}" class="text-danger" th:errors="*{telefono}"></div>
+            </div>
+
+            <label for="archivoImagenPerfil" class="form-label"
+                   th:text="#{msg.perfilUsuario.field.imagenPerfilUpload}"></label>
+            <input type="file"
+                   id="archivoImagenPerfil"
+                   name="archivoImagenPerfil"
+                   class="form-control"
+                   accept="image/*" />
+            <small class="form-text text-muted" th:text="#{msg.perfilUsuario.field.imagenPerfilUpload.help}"></small>
+            <div th:if="${#fields.hasErrors('imagenPerfil')}" class="text-danger" th:errors="*{imagenPerfil}"></div>
+
+            <div class="mb-3">
+                <label for="biografia" class="form-label" th:text="#{msg.perfilUsuario.field.biografia}"></label>
+                <textarea id="biografia" th:field="*{biografia}" rows="3" class="form-control"></textarea>
+                <div th:if="${#fields.hasErrors('biografia')}" class="text-danger" th:errors="*{biografia}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="idioma" class="form-label" th:text="#{msg.perfilUsuario.field.idioma}"></label>
+                <input type="text" id="idioma" th:field="*{idioma}" class="form-control" placeholder="es_ES, en_GB, ..." />
+                <div th:if="${#fields.hasErrors('idioma')}" class="text-danger" th:errors="*{idioma}"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" th:text="#{msg.perfilUsuario.action.save}"></button>
+
+            <a th:href="@{/}" class="btn btn-secondary ms-2" th:text="#{msg.perfilUsuario.action.back}"></a>
+
+        </form>
+
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+<div th:replace="fragments/scripts :: scripts"></div>
+
+</body>
+</html>

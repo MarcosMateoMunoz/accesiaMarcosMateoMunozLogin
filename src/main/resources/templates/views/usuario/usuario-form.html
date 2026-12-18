@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{msg.title} + ' - ' + (${usuario.id} == null ? #{msg.usuario-form.add} : #{msg.usuario-form.edit}))}"></head>
+
+<body class="d-flex flex-column h-100">
+
+<header th:replace="fragments/header :: header"></header>
+
+<main class="form-page">
+    <div class="form-card">
+
+        <h1 th:text="${usuario.id} == null ? #{msg.usuario-form.add} : #{msg.usuario-form.edit}"></h1>
+
+        <div th:if="${errorMessage}"
+             class="alert alert-danger"
+             th:text="${errorMessage}"></div>
+
+        <form th:action="${usuario.id} == null ? @{/usuarios/insert} : @{/usuarios/update}"
+              th:object="${usuario}"
+              method="post"
+              class="mt-3">
+
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="mb-3">
+                <label for="correo" class="form-label"
+                       th:text="#{msg.usuario-form.correo}"></label>
+                <input type="text"
+                       id="correo"
+                       th:field="*{correo}"
+                       class="form-control" />
+                <div th:if="${#fields.hasErrors('correo')}"
+                     class="text-danger"
+                     th:errors="*{correo}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="hashContrasena" class="form-label"
+                       th:text="#{msg.usuario-form.hashContrasena}"></label>
+                <input type="password" autocomplete="new-password"
+                       id="hashContrasena"
+                       th:field="*{hashContrasena}"
+                       class="form-control" />
+                <div th:if="${#fields.hasErrors('hashContrasena')}"
+                     class="text-danger"
+                     th:errors="*{hashContrasena}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="roles" class="form-label"
+                       th:text="#{msg.usuario-form.roles}">Roles</label>
+
+                <select id="roles"
+                        class="form-select"
+                        multiple
+                        th:field="*{idsRoles}">
+                    <option th:each="rol : ${allRoles}"
+                            th:value="${rol.id}"
+                            th:text="${rol.nombreVisible} + ' (' + ${rol.nombre} + ')'">
+                    </option>
+                </select>
+
+                <div th:if="${#fields.hasErrors('idsRoles')}"
+                     class="text-danger"
+                     th:errors="*{idsRoles}"></div>
+
+                <small class="form-text text-muted"
+                       th:text="#{msg.usuario-form.roles.help}">
+                    Select one or more roles for this user.
+                </small>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input type="checkbox"
+                       id="activo"
+                       class="form-check-input"
+                       th:field="*{activo}" />
+                <label class="form-check-label"
+                       for="activo"
+                       th:text="#{msg.usuario-form.activo}"></label>
+                <div th:if="${#fields.hasErrors('activo')}"
+                     class="text-danger"
+                     th:errors="*{activo}"></div>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input type="checkbox"
+                       id="cuentaNoBloqueada"
+                       class="form-check-input"
+                       th:field="*{cuentaNoBloqueada}" />
+                <label class="form-check-label"
+                       for="cuentaNoBloqueada"
+                       th:text="#{msg.usuario-form.cuentaNoBloqueada}"></label>
+                <div th:if="${#fields.hasErrors('cuentaNoBloqueada')}"
+                     class="text-danger"
+                     th:errors="*{cuentaNoBloqueada}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="ultimoCambioContrasena" class="form-label"
+                       th:text="#{msg.usuario-form.ultimoCambioContrasena}"></label>
+                <input type="datetime-local"
+                       id="ultimoCambioContrasena"
+                       class="form-control"
+                       th:field="*{ultimoCambioContrasena}" />
+                <div th:if="${#fields.hasErrors('ultimoCambioContrasena')}"
+                     class="text-danger"
+                     th:errors="*{ultimoCambioContrasena}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label"
+                       th:text="#{msg.usuario-form.fechaCaducidadContrasena}"></label>
+                <p class="form-control-plaintext"
+                   th:text="*{fechaCaducidadContrasena}"></p>
+                <small class="form-text text-muted"
+                       th:text="#{msg.usuario-form.fechaCaducidadContrasena.info}"></small>
+            </div>
+
+            <div class="mb-3">
+                <label for="intentosFallidos" class="form-label"
+                       th:text="#{msg.usuario-form.failedLogin}"></label>
+                <input type="number"
+                       id="intentosFallidos"
+                       class="form-control"
+                       th:field="*{intentosFallidos}"
+                       min="0" />
+                <div th:if="${#fields.hasErrors('intentosFallidos')}"
+                     class="text-danger"
+                     th:errors="*{intentosFallidos}"></div>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input type="checkbox"
+                       id="correoVerificado"
+                       class="form-check-input"
+                       th:field="*{correoVerificado}" />
+                <label class="form-check-label"
+                       for="correoVerificado"
+                       th:text="#{msg.usuario-form.correoVerificado}"></label>
+                <div th:if="${#fields.hasErrors('correoVerificado')}"
+                     class="text-danger"
+                     th:errors="*{correoVerificado}"></div>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input type="checkbox"
+                       id="debeCambiarContrasena"
+                       class="form-check-input"
+                       th:field="*{debeCambiarContrasena}" />
+                <label class="form-check-label"
+                       for="debeCambiarContrasena"
+                       th:text="#{msg.usuario-form.mustChange}"></label>
+                <div th:if="${#fields.hasErrors('debeCambiarContrasena')}"
+                     class="text-danger"
+                     th:errors="*{debeCambiarContrasena}"></div>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary"
+                    th:text="${usuario.id} == null ? #{msg.usuario-form.create} : #{msg.usuario-form.update}"></button>
+
+            <a th:href="@{/usuarios}"
+               class="btn btn-secondary"
+               th:text="#{msg.usuario-form.returnback}"></a>
+
+        </form>
+
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+<div th:replace="fragments/scripts :: scripts"></div>
+
+</body>
+</html>

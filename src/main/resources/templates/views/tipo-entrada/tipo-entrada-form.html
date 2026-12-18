@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{msg.title} + ' - ' + (${tipoEntrada.id} == null ? #{msg.tipo-entrada-form.add} : #{msg.tipo-entrada-form.edit}))}"></head>
+
+<body class="d-flex flex-column h-100">
+
+<header th:replace="fragments/header :: header"></header>
+
+<main class="form-page">
+    <div class="form-card">
+
+        <h1 th:text="${tipoEntrada.id} == null ? #{msg.tipo-entrada-form.add} : #{msg.tipo-entrada-form.edit}"></h1>
+
+        <div th:if="${errorMessage}"
+             class="alert alert-danger"
+             th:text="${errorMessage}"></div>
+
+        <form th:action="${tipoEntrada.id} == null ? @{/tipos-entrada/insert} : @{/tipos-entrada/update}"
+              th:object="${tipoEntrada}" method="post"  class="mt-3">
+
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="mb-3">
+                <label for="numero" class="form-label" th:text="#{msg.tipo-entrada-form.numero}"></label>
+                <input type="number" min="1" id="numero" th:field="*{numero}" class="form-control" />
+                <div th:if="${#fields.hasErrors('numero')}" class="text-danger" th:errors="*{numero}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="nombre" class="form-label" th:text="#{msg.tipo-entrada-form.nombre}"></label>
+                <input type="text" id="nombre" th:field="*{nombre}" class="form-control" />
+                <div th:if="${#fields.hasErrors('nombre')}" class="text-danger" th:errors="*{nombre}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="idEstablecimiento" class="form-label" th:text="#{msg.tipo-entrada-form.establecimiento}"></label>
+                <select id="idEstablecimiento" class="form-select" th:field="*{idEstablecimiento}">
+
+                    <option value="" th:text="#{msg.tipo-entrada-form.establecimiento.select}"></option>
+
+                    <option th:each="reg : ${listarEstablecimientos}" th:value="${reg.id}" th:text="${reg.nombre}"></option>
+                </select>
+
+                <div class="text-danger" th:if="${#fields.hasErrors('idEstablecimiento')}" th:errors="*{idEstablecimiento}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="precioReferencia" class="form-label" th:text="#{msg.tipo-entrada-form.precioReferencia}"></label>
+                <input type="number" min="0" step="0.01" id="precioReferencia" th:field="*{precioReferencia}" class="form-control" />
+                <div th:if="${#fields.hasErrors('precioReferencia')}" class="text-danger" th:errors="*{precioReferencia}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="cupo" class="form-label" th:text="#{msg.tipo-entrada-form.cupo}"></label>
+                <input type="number" min="1" id="cupo" th:field="*{cupo}" class="form-control" />
+                <div th:if="${#fields.hasErrors('cupo')}" class="text-danger" th:errors="*{cupo}"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary"
+                    th:text="${tipoEntrada.id} == null ? #{msg.tipo-entrada-form.create} : #{msg.tipo-entrada-form.update}"></button>
+
+            <a th:href="@{/tipos-entrada}" class="btn btn-secondary" th:text="#{msg.tipo-entrada-form.returnback}"></a>
+
+        </form>
+
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+<div th:replace="fragments/scripts :: scripts"></div>
+
+</body>
+</html>

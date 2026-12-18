@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{msg.title} + ' - ' + #{msg.tipo-entrada-list.title})}"></head>
+
+<body class="d-flex flex-column h-100">
+
+<header th:replace="fragments/header :: header"></header>
+
+<main class="list-page">
+    <div class="list-card">
+
+        <h1 th:text="#{msg.tipo-entrada-list.title}"></h1>
+
+        <a th:href="@{/tipos-entrada/new}"
+           class="btn btn-success"
+           th:text="#{msg.tipo-entrada-list.add}"></a>
+
+        <div th:if="${errorMessage}"
+             class="alert alert-danger"
+             th:text="${errorMessage}"></div>
+
+        <table class="table table-bordered table-striped mt-3">
+            <thead>
+            <tr>
+
+                <th th:with="
+                    order=${page.sort.getOrderFor('id')},
+                    dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                    nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+
+                    <a class="text-decoration-none"
+                       th:href="@{/tipos-entrada(page=${page.number}, size=${page.size}, sort=${'id,' + nextDir})}">
+                        <span th:text="#{msg.tipo-entrada-list.id}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+
+                <th th:with="
+                    order=${page.sort.getOrderFor('numero')},
+                    dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                    nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+
+                    <a class="text-decoration-none"
+                       th:href="@{/tipos-entrada(page=${page.number}, size=${page.size}, sort=${'numero,' + nextDir})}">
+                        <span th:text="#{msg.tipo-entrada-list.numero}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+
+                <th th:with="
+                    order=${page.sort.getOrderFor('nombre')},
+                    dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                    nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+
+                    <a class="text-decoration-none"
+                       th:href="@{/tipos-entrada(page=${page.number}, size=${page.size}, sort=${'nombre,' + nextDir})}">
+                        <span th:text="#{msg.tipo-entrada-list.nombre}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+
+                <th th:with="
+                    order=${page.sort.getOrderFor('establecimiento.nombre')},
+                    dir=${order != null ? order.direction.name().toLowerCase() : 'asc'},
+                    nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+
+                    <a class="text-decoration-none"
+                       th:href="@{/tipos-entrada(page=${page.number}, size=${page.size}, sort=${'establecimiento.nombre,' + nextDir})}">
+                        <span th:text="#{msg.tipo-entrada-list.establecimiento}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+
+                <th th:text="#{msg.tipo-entrada-form.precioReferencia}"></th>
+                <th th:text="#{msg.tipo-entrada-form.cupo}"></th>
+                <th th:text="#{msg.tipo-entrada-list.actions}"></th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="tipoEntrada : ${page.content}">
+                <td th:text="${tipoEntrada.id}"></td>
+                <td th:text="${tipoEntrada.numero}"></td>
+                <td th:text="${tipoEntrada.nombre}"></td>
+                <td th:text="${tipoEntrada.nombreEstablecimiento}"></td>
+                <td th:text="${tipoEntrada.precioReferencia}"></td>
+                <td th:text="${tipoEntrada.cupo}"></td>
+
+                <td>
+
+                    <a th:href="@{/tipos-entrada/detail(id=${tipoEntrada.id})}"
+                       class="btn btn-outline-secondary btn-sm me-1"
+                       th:text="#{msg.tipo-entrada-list.viewDetail}">
+                    </a>
+
+                    <a th:href="@{/tipos-entrada/edit(id=${tipoEntrada.id})}"
+                       class="btn btn-primary btn-sm"
+                       th:text="#{msg.tipo-entrada-list.edit}"></a>
+
+                    <form th:action="@{/tipos-entrada/delete}" method="post" class="d-inline">
+                        <input type="hidden" name="id" th:value="${tipoEntrada.id}"/>
+                        <button type="submit"
+                                class="btn btn-danger btn-sm"
+                                th:text="#{msg.tipo-entrada-list.delete}"
+                                th:onclick="|return confirm('#{msg.tipo-entrada-list.confirm}');|"></button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between align-items-center mt-3"
+             th:if="${page.totalPages > 0}">
+
+            <div>
+                <span th:text="#{msg.pagination.info(${page.number} + 1, ${page.totalPages}, ${page.totalElements})}"></span>
+            </div>
+
+            <nav th:aria-label="#{msg.pagination.aria.label}">
+                <ul class="pagination mb-0">
+
+                    <li class="page-item"
+                        th:classappend="${page.first} ? ' disabled'">
+                        <a class="page-link"
+                           th:href="@{/tipos-entrada(page=${page.number - 1}, size=${page.size}, sort=${sortParam})}"
+                           th:aria-label="#{msg.pagination.prev}">
+                            <span aria-hidden="true">&laquo;</span>
+                        </a>
+                    </li>
+
+                    <li class="page-item"
+                        th:each="i : ${#numbers.sequence(0, page.totalPages - 1)}"
+                        th:classappend="${i} == ${page.number} ? ' active'">
+                        <a class="page-link"
+                           th:text="${i + 1}"
+                           th:href="@{/tipos-entrada(page=${i}, size=${page.size}, sort=${sortParam})}"></a>
+                    </li>
+
+                    <li class="page-item"
+                        th:classappend="${page.last} ? ' disabled'">
+                        <a class="page-link"
+                           th:href="@{/tipos-entrada(page=${page.number + 1}, size=${page.size}, sort=${sortParam})}"
+                           th:aria-label="#{msg.pagination.next}">
+                            <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+        </div>
+
+        <a th:href="@{/}" class="btn btn-secondary" th:text="#{msg.tipo-entrada-form.returnback}"></a>
+
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+<div th:replace="fragments/scripts :: scripts"></div>
+
+</body>
+</html>

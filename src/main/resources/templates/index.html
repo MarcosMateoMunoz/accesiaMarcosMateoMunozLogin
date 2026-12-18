@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head (#{msg.nav.homeTitle})"></head>
+
+<body class="d-flex flex-column h-100">
+
+<header th:replace="fragments/header :: header"></header>
+
+<main class="position-relative bg-light" style="height: 100vh;">
+    <div class="position-absolute top-50 start-50 translate-middle text-center">
+        <h1 class="display-4 fw-bold">Accesia</h1>
+        <p class="lead text-muted" th:text="#{msg.nav.homeDescription}">
+            Gestión de establecimientos y tipos de entrada.
+        </p>
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+
+<div th:replace="fragments/scripts :: scripts"></div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{msg.title} + ' - ' + ${tipoEntrada.nombre})}"></head>
+
+<body class="d-flex flex-column h-100">
+<header th:replace="fragments/header :: header"></header>
+
+<main class="form-page">
+    <div class="form-card">
+
+        <h1>
+            <span th:text="#{msg.tipo-entrada-detail.title}"></span>:
+            <span th:text="${tipoEntrada.nombre}"></span>
+        </h1>
+
+        <div th:if="${errorMessage}"
+             class="alert alert-danger"
+             th:text="${errorMessage}"></div>
+
+        <div class="mt-3">
+            <h2 class="h5" th:text="#{msg.tipo-entrada-detail.section.tipoEntradaData}"></h2>
+            <dl class="row">
+                <dt class="col-sm-3" th:text="#{msg.tipo-entrada-detail.field.id}"></dt>
+                <dd class="col-sm-9" th:text="${tipoEntrada.id}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.tipo-entrada-detail.field.numero}"></dt>
+                <dd class="col-sm-9" th:text="${tipoEntrada.numero}"></dd>
+
+                <dt class="col-sm-3" th:text="#{msg.tipo-entrada-detail.field.nombre}"></dt>
+                <dd class="col-sm-9" th:text="${tipoEntrada.nombre}"></dd>
+                <dt class="col-sm-3" th:text="#{msg.tipo-entrada-form.precioReferencia}"></dt>
+                <dd class="col-sm-9" th:text="${tipoEntrada.precioReferencia}"></dd>
+                <dt class="col-sm-3" th:text="#{msg.tipo-entrada-form.cupo}"></dt>
+                <dd class="col-sm-9" th:text="${tipoEntrada.cupo}"></dd>
+            </dl>
+        </div>
+
+        <div class="mt-4">
+            <h2 class="h5" th:text="#{msg.tipo-entrada-detail.section.establecimiento}">Establecimiento</h2>
+
+            <div th:if="${tipoEntrada.establecimiento == null}"
+                 class="alert alert-info"
+                 th:text="#{msg.tipo-entrada-detail.establecimiento.empty}">
+                Esta tipo de entrada no tiene establecimiento asociada.
+            </div>
+
+            <div th:if="${tipoEntrada.establecimiento != null}">
+                <dl class="row">
+                    <dt class="col-sm-3" th:text="#{msg.tipo-entrada-detail.establecimiento.field.id}"></dt>
+                    <dd class="col-sm-9" th:text="${tipoEntrada.establecimiento.id}"></dd>
+
+                    <dt class="col-sm-3" th:text="#{msg.tipo-entrada-detail.establecimiento.field.direccion}"></dt>
+                    <dd class="col-sm-9" th:text="${tipoEntrada.establecimiento.direccion}"></dd>
+
+                    <dt class="col-sm-3" th:text="#{msg.tipo-entrada-detail.establecimiento.field.nombre}"></dt>
+                    <dd class="col-sm-9" th:text="${tipoEntrada.establecimiento.nombre}"></dd>
+                </dl>
+
+                <a class="btn btn-sm btn-outline-primary me-2"
+                   th:href="@{/establecimientos/detail(id=${tipoEntrada.establecimiento.id})}"
+                   th:text="#{msg.tipo-entrada-detail.establecimiento.viewDetail}">
+                </a>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a class="btn btn-secondary" th:href="@{/tipos-entrada}" th:text="#{msg.tipo-entrada-detail.action.back}"></a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+<div th:replace="fragments/scripts :: scripts"></div>
+</body>
+</html>

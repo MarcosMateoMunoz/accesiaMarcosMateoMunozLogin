@@ -1,0 +1,43 @@
+<!-- Página de error 403: Spring Boot la muestra cuando se lanza AccessDeniedException (rol incorrecto o publicación de otro usuario) -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Cabecera HTML común (CSS de Bootstrap); recibe el título de la página -->
+<head th:replace="~{fragments/head :: head(#{msg.error.403.title})}"></head>
+
+<body class="d-flex flex-column h-100">
+<!-- Barra de navegación común -->
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="form-page">
+    <div class="form-card text-center">
+
+        <!-- Código y título del error -->
+        <h1 class="mb-2">403</h1>
+        <p class="text-muted mb-3" th:text="#{msg.error.403.title}">Acceso denegado</p>
+
+        <!-- Explicación para el usuario -->
+        <div class="alert alert-warning text-start" th:text="#{msg.error.403.text}">
+            No tienes permisos para acceder a este recurso.
+        </div>
+
+        <!-- Datos que añade Spring Boot a la página de error -->
+        <div class="small text-muted mt-3">
+            <div><strong th:text="#{msg.error.path}">Ruta</strong>: <span th:text="${path}">/ruta</span></div>
+            <div><strong th:text="#{msg.error.date}">Fecha</strong>: <span th:text="${timestamp}">timestamp</span></div>
+        </div>
+
+        <!-- Botones para salir de la página de error -->
+        <div class="mt-4 d-flex justify-content-center gap-2">
+            <a class="btn btn-primary" th:href="@{/}" th:text="#{msg.action.backHome}">Volver al inicio</a>
+            <a class="btn btn-secondary" href="javascript:history.back()" th:text="#{msg.error.back}">Volver atrás</a>
+        </div>
+
+    </div>
+</main>
+
+<!-- Pie de página común -->
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<!-- JavaScript de Bootstrap y de la aplicación -->
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!-- Página de login: formulario (email y contraseña), GitHub, Google y enlace para restablecer la contraseña -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Cabecera HTML común (CSS de Bootstrap); recibe el título de la página -->
+<head th:replace="~{fragments/head :: head(#{msg.login.title})}"></head>
+
+<body class="d-flex flex-column h-100">
+
+<!-- Barra de navegación común -->
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="form-page">
+    <div class="form-card">
+
+        <h1 th:text="#{msg.login.title}">Iniciar sesión</h1>
+
+        <!-- Error del login con GitHub / Google (lo pone LoginController) -->
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <!-- Mensaje flash (por ejemplo, tras restablecer la contraseña) -->
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+        <!-- Usuario o contraseña incorrectos -->
+        <div th:if="${param.error}" class="alert alert-danger" th:text="#{msg.login.error}"></div>
+
+        <!-- Logout correcto -->
+        <div th:if="${param.logout}" class="alert alert-success" th:text="#{msg.login.logout}"></div>
+
+        <!-- Login con usuario (email) y contraseña: lo procesa Spring Security en POST /login -->
+        <form th:action="@{/login}" method="post" class="mt-3">
+            <div class="mb-3">
+                <label for="username" class="form-label" th:text="#{msg.login.username}">Correo electrónico</label>
+                <!-- Spring Security espera los campos "username" y "password" (el username es el email) -->
+                <input type="email" id="username" name="username" class="form-control"
+                       th:placeholder="#{msg.login.username}" required autofocus>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label" th:text="#{msg.login.password}">Contraseña</label>
+                <input type="password" id="password" name="password" class="form-control"
+                       th:placeholder="#{msg.login.password}" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100" th:text="#{msg.login.submit}">Entrar</button>
+        </form>
+
+        <div class="text-center text-muted my-3" th:text="#{msg.login.or}">o</div>
+
+        <!-- Login con proveedores externos: Spring Security atiende /oauth2/authorization/{proveedor} -->
+        <a th:href="@{/oauth2/authorization/github}" class="btn btn-dark w-100 mb-2">
+            <i class="bi bi-github"></i> <span th:text="#{msg.login.github}">Iniciar sesión con GitHub</span>
+        </a>
+        <a th:href="@{/oauth2/authorization/google}" class="btn btn-outline-danger w-100">
+            <i class="bi bi-google"></i> <span th:text="#{msg.login.google}">Iniciar sesión con Google</span>
+        </a>
+
+        <div class="mt-3">
+            <!-- Restablecer la contraseña por correo -->
+            <a th:href="@{/auth/forgot-password}" class="btn btn-link p-0" th:text="#{msg.login.forgot}">¿Olvidaste tu contraseña?</a>
+        </div>
+
+    </div>
+</main>
+
+<!-- Pie de página común -->
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<!-- JavaScript de Bootstrap y de la aplicación -->
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>
